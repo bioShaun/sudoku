@@ -319,6 +319,10 @@ $('notes').addEventListener('click', () => {
   render();
 });
 $('new').addEventListener('click', () => openPicker(game.level));
+$('guide').addEventListener('click', () => {
+  save();
+  location.href = 'guide.html';
+});
 $('choose').addEventListener('click', () => openPicker(game.level));
 $('back').addEventListener('click', closeAll);
 $('next').addEventListener('click', () => {

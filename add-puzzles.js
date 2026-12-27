@@ -7,6 +7,7 @@ const path = require('path');
 const Sudoku = require('./sudoku.js');
 
 const FILE = path.join(__dirname, 'puzzles.js');
+const SW_FILE = path.join(__dirname, 'sw.js');
 const PREFIX = { easy: 'E', medium: 'M', hard: 'H' };
 
 const [mode, level, arg] = process.argv.slice(2);
@@ -59,6 +60,17 @@ if (mode === 'generate') {
 }
 
 if (added) {
+  // 平板按 VERSION 判断是否有新版，加题后必须更新。
+  const sw = fs.readFileSync(SW_FILE, 'utf8');
+  const version = sw.match(/const VERSION = 'v(\d+)'/);
+  if (!version) {
+    console.error('sw.js 里找不到 VERSION，没有写入任何题目');
+    process.exit(1);
+  }
+  const next = `v${Number(version[1]) + 1}`;
+  fs.writeFileSync(SW_FILE, sw.replace(version[0], `const VERSION = '${next}'`));
+  console.log(`离线缓存版本更新为 ${next}`);
+
   const lines = puzzles.map((p) => `  { id: '${p.id}', puzzle: '${p.puzzle}' },`);
   fs.writeFileSync(
     FILE,

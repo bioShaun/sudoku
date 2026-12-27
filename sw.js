@@ -1,6 +1,6 @@
 // Offline cache for the sudoku game.
 // Bump VERSION whenever any game file changes so tablets pick up the new build.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `sudoku-${VERSION}`;
 const ASSETS = [
   './',
@@ -9,6 +9,9 @@ const ASSETS = [
   './sudoku.js',
   './puzzles.js',
   './app.js',
+  './guide.html',
+  './guide.css',
+  './guide.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -22,7 +25,8 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll(ASSETS))
+      // Skip the HTTP cache, or a new version could store stale files.
+      .then((cache) => cache.addAll(ASSETS.map((url) => new Request(url, { cache: 'reload' }))))
       .then(() => self.skipWaiting())
   );
 });

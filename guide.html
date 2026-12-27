@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#f6f3ec">
+  <title>进阶技巧</title>
+  <link rel="icon" href="icons/favicon-32.png">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+  <header>
+    <a class="back" href="./">返回游戏</a>
+    <h1>进阶技巧</h1>
+  </header>
+
+  <main>
+    <section>
+      <h2>什么时候用</h2>
+      <p>直接排除已经填不动时，打开“笔记”，把每个空格可能的数字都记下来，再按下面的顺序找，越往后越难。</p>
+      <p>这些技巧多半不能直接填出数字，而是帮你划掉一些笔记。划掉之后，常常就有格子只剩一个数字了。</p>
+      <p class="tip">图里的小数字是笔记，只标出了和技巧有关的格子。蓝色是线索，黄色是能划掉笔记的格子。可以先自己想，再看答案。</p>
+    </section>
+
+    <section>
+      <h2>1. 宫影响行列</h2>
+      <p>一个数字在某个宫里只能放在同一行（或同一列），那么这一行的其他宫就不能再放它。</p>
+      <p>看左上角的宫，5 能放在哪几格？黄色格子应该填几？</p>
+      <div class="example" data-example="pointing"></div>
+      <button data-answer="pointing">看答案</button>
+      <p class="answer" hidden>第 2 行已有 5，第 3 行在这个宫里已填满，所以这个宫的 5 一定在第 1 行的三个蓝格里。第 1 行别处不能再有 5，黄格划掉 5，填 9。</p>
+    </section>
+
+    <section>
+      <h2>2. 行列影响宫</h2>
+      <p>反过来也成立：一个数字在某一行（或列）里只能放在同一个宫，那么这个宫的其他格就不能再放它。</p>
+      <p>看第 5 行，4 能放在哪几格？</p>
+      <div class="example" data-example="claiming"></div>
+      <button data-answer="claiming">看答案</button>
+      <p class="answer" hidden>右边的宫已有 4，所以第 5 行的 4 只能在两个蓝格里，它们都在中间的宫。这个宫的其他格不能再有 4，黄格划掉 4，填 6。</p>
+    </section>
+
+    <section>
+      <h2>3. 数对</h2>
+      <p>同一行、列或宫里，有两格的笔记都只有相同的两个数字，这两个数字就被它们占用了，其他格都可以划掉。</p>
+      <div class="example" data-example="pair"></div>
+      <button data-answer="pair">看答案</button>
+      <p class="answer" hidden>两个蓝格占用了 2 和 7。同一行的黄格划掉 2 和 7，左边填 3，右边填 5。</p>
+    </section>
+
+    <section>
+      <h2>4. 隐藏数对</h2>
+      <p>如果有两个数字，在一个宫（或行、列）里都只出现在同样的两格，那么这两格只能填它们，格子里的其他笔记都可以划掉。</p>
+      <p>下面这个宫里，哪两个数字只出现在同样的两格？</p>
+      <div class="example" data-example="hidden"></div>
+      <button data-answer="hidden">看答案</button>
+      <p class="answer" hidden>是 1 和 6，它们只出现在两个黄格里。所以黄格只留 1 和 6，其他数字都划掉。</p>
+    </section>
+
+    <section>
+      <h2>5. 三数组</h2>
+      <p>三个格子的笔记合起来只有三个数字，这三个数字就被它们占用了。不需要每格都写满三个。</p>
+      <div class="example" data-example="triple"></div>
+      <button data-answer="triple">看答案</button>
+      <p class="answer" hidden>三个蓝格是 25、58、28，合起来只有 2、5、8。其他格划掉 2、5、8，左下角就只剩 6 了。填上 6 之后，469 那格还能再划掉 6。</p>
+    </section>
+
+    <section>
+      <h2>6. 矩形排除（X-Wing）</h2>
+      <p>只盯一个数字。如果它在两行里都只剩两个位置，而且这两行的位置在相同的两列，那么这两列的其他格都不能再放它。</p>
+      <p>图中第 2 行和第 7 行的 7，都只剩蓝色的位置可放。</p>
+      <div class="example" data-example="xwing"></div>
+      <button data-answer="xwing">看答案</button>
+      <p class="answer" hidden>两行各要一个 7，又不能在同一列，所以一定是一个在第 3 列、一个在第 8 列。这两列的 7 都用掉了，黄格划掉 7，分别填 6 和 2。</p>
+      <p class="tip">把行和列对调，方法一样能用。</p>
+    </section>
+
+    <section>
+      <h2>7. 三格联动（XY-Wing）</h2>
+      <p>找一个只有两个数字的格子当“中心”，再找两个能和它互相影响的格子当“翅膀”，三格的笔记正好是 12、13、23 这种搭配。</p>
+      <p>图中左上的 12 是中心，13 和 23 是翅膀。黄格和两个翅膀都互相影响，它能是 3 吗？</p>
+      <div class="example" data-example="xywing"></div>
+      <button data-answer="xywing">看答案</button>
+      <p class="answer" hidden>中心如果是 1，右边的翅膀就是 3；中心如果是 2，下面的翅膀就是 3。总有一个翅膀是 3，所以黄格不能是 3，填 5。</p>
+    </section>
+
+    <section>
+      <h2>8. 唯一矩形</h2>
+      <p>这个游戏的每道题都只有一个答案，这一点也能当线索。</p>
+      <p>四个空格排成矩形，占两行、两列、两个宫。如果四格都只能是 3 和 8，3 和 8 就可以互换，变成两个答案，这不可能出现。</p>
+      <div class="example" data-example="unique"></div>
+      <button data-answer="unique">看答案</button>
+      <p class="answer" hidden>三个蓝格都是 38，黄格如果也填 3 或 8，就会有两个答案。所以黄格划掉 3 和 8，填 6。</p>
+    </section>
+
+    <section>
+      <h2>实战顺序</h2>
+      <ul>
+        <li>先看宫和行列的互相影响（1、2），再找数对（3），这几种最常见。</li>
+        <li>还不行，再找隐藏数对和三数组（4、5）。</li>
+        <li>最后才用 6、7、8。找 X-Wing 时，一次只看一个数字。</li>
+        <li>每划掉一个笔记，都回头看看有没有能直接填的格子，不用急着找更难的技巧。</li>
+        <li>笔记漏写会让推理出错，用技巧前先检查一遍。</li>
+      </ul>
+    </section>
+
+    <a class="back primary" href="./">去试试</a>
+  </main>
+
+  <script src="guide.js"></script>
+</body>
+</html>
